@@ -1,0 +1,108 @@
+<%- include('partials/header') %>
+
+<div class="id-card">
+  <p class="id-card-eyebrow">Korisnički profil</p>
+  <p class="id-card-name"><%= profile.full_name || profile.username %></p>
+  <p class="id-card-meta">@<%= profile.username %> · <%= profile.email %></p>
+  <p class="id-card-meta">Član od <%= new Date(profile.created_at.replace(' ', 'T')).toLocaleDateString('hr-HR') %></p>
+  <span class="role-badge <%= profile.role === 'admin' ? 'role-badge-admin' : 'role-badge-user' %>">
+    <%= profile.role === 'admin' ? 'Administrator' : 'Korisnik' %>
+  </span>
+</div>
+
+<div class="two-col">
+  <div class="panel">
+    <h2>Podaci o profilu</h2>
+
+    <% if (errors && errors.length) { %>
+      <div class="form-errors">
+        <p>Provjerite unesene podatke</p>
+        <ul>
+          <% errors.forEach(function(err) { %>
+            <li><%= err.msg %></li>
+          <% }) %>
+        </ul>
+      </div>
+    <% } %>
+
+    <form action="/profile" method="POST" novalidate>
+      <div class="field">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          value="<%= profile.email %>"
+          autocomplete="email"
+          required
+        />
+      </div>
+      <div class="field">
+        <label for="fullName">Ime i prezime</label>
+        <input
+          type="text"
+          id="fullName"
+          name="fullName"
+          value="<%= profile.full_name || '' %>"
+          autocomplete="name"
+          maxlength="100"
+        />
+      </div>
+      <button type="submit" class="btn btn-secondary">Spremi promjene</button>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h2>Promjena lozinke</h2>
+
+    <% if (passwordErrors && passwordErrors.length) { %>
+      <div class="form-errors">
+        <p>Provjerite unesene podatke</p>
+        <ul>
+          <% passwordErrors.forEach(function(err) { %>
+            <li><%= err.msg %></li>
+          <% }) %>
+        </ul>
+      </div>
+    <% } %>
+
+    <form action="/profile/password" method="POST" novalidate>
+      <div class="field">
+        <label for="currentPassword">Trenutna lozinka</label>
+        <input
+          type="password"
+          id="currentPassword"
+          name="currentPassword"
+          autocomplete="current-password"
+          required
+        />
+      </div>
+      <div class="field">
+        <label for="newPassword">Nova lozinka</label>
+        <input
+          type="password"
+          id="newPassword"
+          name="newPassword"
+          autocomplete="new-password"
+          minlength="8"
+          required
+        />
+        <p class="field-hint">Najmanje 8 znakova, barem jedno slovo i jedan broj.</p>
+      </div>
+      <div class="field">
+        <label for="confirmNewPassword">Potvrdite novu lozinku</label>
+        <input
+          type="password"
+          id="confirmNewPassword"
+          name="confirmNewPassword"
+          autocomplete="new-password"
+          minlength="8"
+          required
+        />
+      </div>
+      <button type="submit" class="btn btn-secondary">Promijeni lozinku</button>
+    </form>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

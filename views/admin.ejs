@@ -1,0 +1,65 @@
+<%- include('partials/header') %>
+
+<p class="eyebrow">Nadzorna ploča</p>
+<h1 style="margin:0 0 4px;">Administracija</h1>
+<p style="color:var(--muted);margin:0 0 24px;font-size:14px;">
+  Upravljajte korisničkim računima i ulogama. Ukupno korisnika: <%= users.length %>.
+</p>
+
+<div class="panel">
+  <div class="table-wrap">
+    <table class="users-table">
+      <thead>
+        <tr>
+          <th>Korisnik</th>
+          <th>Email</th>
+          <th>Uloga</th>
+          <th>Registriran</th>
+          <th>Akcije</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% users.forEach(function(u) { %>
+          <tr>
+            <td>
+              <strong><%= u.full_name || u.username %></strong><br />
+              <span style="color:var(--muted);font-size:12.5px;">@<%= u.username %></span>
+              <% if (u.id === user.id) { %><span class="you-tag">VI</span><% } %>
+            </td>
+            <td><%= u.email %></td>
+            <td>
+              <span class="role-badge <%= u.role === 'admin' ? 'role-badge-admin' : 'role-badge-user' %>" style="<%= u.role === 'admin' ? 'color:#1f7a68;border-color:#bfe0d8;background:var(--accent-soft);' : 'color:var(--muted);border-color:var(--border);background:#fafafa;' %>">
+                <%= u.role === 'admin' ? 'Administrator' : 'Korisnik' %>
+              </span>
+            </td>
+            <td><%= new Date(u.created_at.replace(' ', 'T')).toLocaleDateString('hr-HR') %></td>
+            <td>
+              <div class="row-actions">
+                <form action="/admin/users/<%= u.id %>/role" method="POST">
+                  <div style="display:flex;gap:6px;align-items:center;">
+                    <select name="role" aria-label="Promijeni ulogu za <%= u.username %>">
+                      <option value="user" <%= u.role === 'user' ? 'selected' : '' %>>user</option>
+                      <option value="admin" <%= u.role === 'admin' ? 'selected' : '' %>>admin</option>
+                    </select>
+                    <button type="submit" class="btn btn-secondary btn-small">Spremi</button>
+                  </div>
+                </form>
+                <form
+                  action="/admin/users/<%= u.id %>/delete"
+                  method="POST"
+                  onsubmit="return confirm('Obrisati korisnika &quot;<%= u.username %>&quot;? Ova radnja je nepovratna.');"
+                >
+                  <button type="submit" class="btn btn-danger btn-small" <%= u.id === user.id ? 'disabled' : '' %>>
+                    Obriši
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

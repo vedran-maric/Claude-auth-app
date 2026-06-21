@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> · AuthApp</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a class="brand" href="/">AUTHAPP</a>
+      <div class="nav-links">
+        <% if (user) { %>
+          <a href="/profile" class="<%= title === 'Profil' ? 'nav-current' : '' %>">Profil</a>
+          <% if (user.role === 'admin') { %>
+            <a href="/admin" class="<%= title === 'Administracija' ? 'nav-current' : '' %>">Administracija</a>
+          <% } %>
+          <form action="/logout" method="POST" style="display:inline">
+            <button type="submit">Odjava</button>
+          </form>
+        <% } else { %>
+          <a href="/login" class="<%= title === 'Prijava' ? 'nav-current' : '' %>">Prijava</a>
+          <a href="/register" class="<%= title === 'Registracija' ? 'nav-current' : '' %>">Registracija</a>
+        <% } %>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <% if (typeof flash !== 'undefined' && flash) { %>
+      <div class="flash flash-<%= flash.type %>"><%= flash.message %></div>
+    <% } %>

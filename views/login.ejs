@@ -1,0 +1,51 @@
+<%- include('partials/header') %>
+
+<div class="auth-wrap">
+  <div class="card auth-card">
+    <p class="eyebrow">Sigurna prijava</p>
+    <h1>Prijava</h1>
+    <p class="subtitle">Unesite svoje podatke za pristup računu.</p>
+
+    <% if (errors && errors.length) { %>
+      <div class="form-errors">
+        <p>Greška</p>
+        <ul>
+          <% errors.forEach(function(err) { %>
+            <li><%= err.msg %></li>
+          <% }) %>
+        </ul>
+      </div>
+    <% } %>
+
+    <form action="/login" method="POST" novalidate>
+      <div class="field">
+        <label for="username">Korisničko ime</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          value="<%= old.username || '' %>"
+          autocomplete="username"
+          required
+        />
+      </div>
+      <div class="field">
+        <label for="password">Lozinka</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          autocomplete="current-password"
+          required
+        />
+      </div>
+      <button type="submit" class="btn btn-primary">Prijavi se</button>
+    </form>
+
+    <p class="card-footer-link">
+      Nemate račun? <a href="/register">Registrirajte se</a>
+    </p>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+
+<div class="error-wrap">
+  <div class="card error-card">
+    <p class="eyebrow">Greška</p>
+    <h1><%= title %></h1>
+    <p style="color:var(--muted);"><%= message %></p>
+    <p style="margin-top:24px;">
+      <a class="btn btn-secondary" href="/">Natrag na početnu</a>
+    </p>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
